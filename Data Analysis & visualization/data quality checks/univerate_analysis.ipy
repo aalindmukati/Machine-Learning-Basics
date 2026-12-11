@@ -11,14 +11,26 @@ sns.set_style('whitegrid')
 # * --------Loading the Dataset---------------
 df = pd.read_csv('data quality checks/titanic.csv')
 df.shape
-print(df.tail())
-print('-'*50)
-print(df.columns)
+# print(df.tail())
+# print('-'*50)
+# print(df.columns)
 
 num_cols = ['Age','Fare','SibSp','Parch']
 cat_cols = ['Embarked','Survived','Ticket','Pclass','Sex','Deck']
 
-print(num_cols)
-print('-'*50)
-print(cat_cols)
+# print(num_cols)
+# print('-'*50)
+# print(cat_cols)
 # * --------Numerical Analysis---------------
+# print(df[num_cols].head())
+# * --------Summary Statistics---------------
+# print(df[num_cols].describe())
+# * --------Mean/Median/Mode---------------
+print("MEAN :-")
+print(df[num_cols].mean())
+print('-'*50)
+print("MEDIAN :-")
+print(df[num_cols].median())
+print('-'*50)
+print("MODE :-")
+print(df[num_cols].mode())
