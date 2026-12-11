@@ -1,3 +1,24 @@
+# ! Univerate analysis is data analysis method that examines one variable at a time to describe its patterns 
 import pandas as pd
 import numpy as np
 import seaborn as sns 
+import matplotlib.pyplot as plt
+
+np.random.seed(42)
+pd.set_option('display.max_columns',50)
+sns.set_style('whitegrid')
+
+# * --------Loading the Dataset---------------
+df = pd.read_csv('data quality checks/titanic.csv')
+df.shape
+print(df.tail())
+print('-'*50)
+print(df.columns)
+
+num_cols = ['Age','Fare','SibSp','Parch']
+cat_cols = ['Embarked','Survived','Ticket','Pclass','Sex','Deck']
+
+print(num_cols)
+print('-'*50)
+print(cat_cols)
+# * --------Numerical Analysis---------------
