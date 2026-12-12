@@ -1,4 +1,4 @@
-# ! Univerate analysis is data analysis method that examines one variable at a time to describe its patterns 
+# ! Univerate analysis is data analysis method that examines one variable at a time to describe its patterns also it is an exploratory data analysis (EDA) step
 import pandas as pd
 import numpy as np
 import seaborn as sns 
@@ -81,5 +81,3 @@ for col in cat_cols:
     plt.title("Distribution")
     plt.show()
     #? btw in survived 0 means no and 1 means yes
-
-#! Univerate Analysis is an exploratory data analysis (EDA) step
