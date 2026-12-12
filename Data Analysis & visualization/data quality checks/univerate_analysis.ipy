@@ -81,3 +81,5 @@ for col in cat_cols:
     plt.title("Distribution")
     plt.show()
     #? btw in survived 0 means no and 1 means yes
+
+#! Univerate Analysis is an exploratory data analysis (EDA) step
