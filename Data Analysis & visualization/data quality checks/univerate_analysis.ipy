@@ -26,11 +26,36 @@ cat_cols = ['Embarked','Survived','Ticket','Pclass','Sex','Deck']
 # * --------Summary Statistics---------------
 # print(df[num_cols].describe())
 # * --------Mean/Median/Mode---------------
-print("MEAN :-")
-print(df[num_cols].mean())
+# print("MEAN :-")
+# print(df[num_cols].mean())
+# print('-'*50)
+# print("MEDIAN :-")
+# print(df[num_cols].median())
+# print('-'*50)
+# print("MODE :-")
+# print(df[num_cols].mode())
+# * --------Variance and Standard Deviation---------------
+
+# print("variance")  #! Variance number is high to catch both positive and negative errors
+# print(df[num_cols].var().round(2))
+# print('-'*50)
+# print("standard deviation") #! So each value can differ by the "given" number 
+# print(df[num_cols].std().round(2)) 
+
+# * --------Skewness and Kutosis ---------------
+print("Skewness") #! Skewness measures whether a data distribution leans to one side
+print(df[num_cols].skew().round(2))
 print('-'*50)
-print("MEDIAN :-")
-print(df[num_cols].median())
-print('-'*50)
-print("MODE :-")
-print(df[num_cols].mode())
+print("Kurtosis") #!  kurtosis measures how deviated the data is from the normal data
+print(df[num_cols].kurt().round(2))
+
+# * {PLOTTING}
+# plt.figure(figsize=(8,4))
+# sns.histplot(df['Age'],kde=True,edgecolor = 'Navy')
+# plt.show()
+
+for col in num_cols: 
+    plt.subplots(figsize=(8,4))
+    sns.histplot(df[col],kde=True)
+    plt.title("Distribution")
+    plt.show()
