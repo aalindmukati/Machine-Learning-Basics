@@ -44,6 +44,16 @@ num_pairs = [
 #     plt.show()
 
 print("correalation matrix")
-print(df_num.corr().round(3))
+# print(df_num.corr().round(3))
 
 # -1 = High Negative Correalation +1 = High Positive Correalation 
+
+print("Pearson Correalation with fare \n")
+#! Pearson correlation bas ek score hai jo -1 se +1 ke beech hota hai, aur ye batata hai ki do numbers wali cheezon mein kitna seedha connection hai.
+for col in num_cols:
+    if col != 'Fare':
+        r,p = pearsonr(df_num[col],df_num["Fare"])
+        print(f'{col} vs Fare: r={r:.3f}; p={p:.3f}')
+#! Output p jab p ki vlaue jitna zyada small hota utna zyada relatable hota h dono data
+#! p < 0.05 : Result 100% asli & p >= 0.05 : Result tukka ho sakta hai
+#! r value (-1 se +1 ke beech) batati hai ki do numeric variables ke beech kitna strong aur kis direction mein (+ ya -) linear connection hai
