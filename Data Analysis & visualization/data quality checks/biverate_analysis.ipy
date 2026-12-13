@@ -5,5 +5,22 @@ import seaborn as sns
 import matplotlib.pyplot as plt
 from scipy.stats import pearsonr
 
-pd.set_option("display.max_options",50)
+pd.set_option('display.max_columns',50)
 sns.set_style('whitegrid')
+
+# * --------Loading the Dataset---------------
+df = pd.read_csv('data quality checks/titanic.csv')
+df.shape
+# print(df.tail())
+# print('-'*50)
+# print(df.columns)
+
+num_cols = ['Age','Fare','SibSp','Parch']
+cat_cols = ['Embarked','Survived','Ticket','Pclass','Sex','Cabin']
+
+# df_num = df[num_cols].dropna()
+# print(df_num.head())
+
+df["Survived_Label"] = df["Survived"].map({0:'No',1:'Yes'})
+
+print(df.head()) 
