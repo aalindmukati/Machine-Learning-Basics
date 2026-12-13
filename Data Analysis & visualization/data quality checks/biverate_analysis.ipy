@@ -18,9 +18,32 @@ df.shape
 num_cols = ['Age','Fare','SibSp','Parch']
 cat_cols = ['Embarked','Survived','Ticket','Pclass','Sex','Cabin']
 
-# df_num = df[num_cols].dropna()
+df_num = df[num_cols].dropna()
 # print(df_num.head())
 
 df["Survived_Label"] = df["Survived"].map({0:'No',1:'Yes'})
 
-print(df.head()) 
+# print(df.head())  
+
+# * --------Num vs Num Analysis---------------
+# TODO :- Scatter Plot
+
+ 
+# sns.scatterplot (x=df['Age'],y=df["Fare"])
+# plt.show()
+
+num_pairs = [
+    ('Age','Fare'),
+    ('Fare','Parch'), 
+    ('Fare','SibSp')
+ ]
+
+# for x,y in num_pairs:
+#     plt.figure(figsize=(10,6))
+#     sns.scatterplot(x=df[x],y=df[y]) 
+#     plt.show()
+
+print("correalation matrix")
+print(df_num.corr().round(3))
+
+# -1 = High Negative Correalation +1 = High Positive Correalation 
