@@ -43,17 +43,32 @@ num_pairs = [
 #     sns.scatterplot(x=df[x],y=df[y]) 
 #     plt.show()
 
-print("correalation matrix")
+# print("correalation matrix")
 # print(df_num.corr().round(3))
 
 # -1 = High Negative Correalation +1 = High Positive Correalation 
 
-print("Pearson Correalation with fare \n")
+# print("Pearson Correalation with fare \n")
 #! Pearson correlation bas ek score hai jo -1 se +1 ke beech hota hai, aur ye batata hai ki do numbers wali cheezon mein kitna seedha connection hai.
-for col in num_cols:
-    if col != 'Fare':
-        r,p = pearsonr(df_num[col],df_num["Fare"])
-        print(f'{col} vs Fare: r={r:.3f}; p={p:.3f}')
+# for col in num_cols:
+#     if col != 'Fare':
+#         r,p = pearsonr(df_num[col],df_num["Fare"])
+#         print(f'{col} vs Fare: r={r:.3f}; p={p:.3f}')
 #! Output p jab p ki vlaue jitna zyada small hota utna zyada relatable hota h dono data
 #! p < 0.05 : Result 100% asli & p >= 0.05 : Result tukka ho sakta hai
 #! r value (-1 se +1 ke beech) batati hai ki do numeric variables ke beech kitna strong aur kis direction mein (+ ya -) linear connection hai
+
+# * --------Num vs Cat Features---------------
+
+# plt.figure(figsize=(10,6))
+# sns.boxplot(x= df['Su rvived_Label'],y=df["Age"])
+# plt.show()
+
+num_for_box= ["Age","Fare"]
+cat_for_box=['Survived_Label','Sex','Pclass'] #! The line in the box of the box plot is the median line of the particualr informationcls
+
+for num in num_for_box:
+    for cat in cat_for_box:
+        plt.figure(figsize=(10,8))
+        sns.boxplot(x=df[num],y=df[cat])
+        plt.show()
