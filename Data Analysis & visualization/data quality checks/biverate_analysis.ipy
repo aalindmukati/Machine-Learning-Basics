@@ -65,10 +65,19 @@ num_pairs = [
 # plt.show()
 
 num_for_box= ["Age","Fare"]
-cat_for_box=['Survived_Label','Sex','Pclass'] #! The line in the box of the box plot is the median line of the particualr informationcls
+cat_for_box=['Survived_Label','Sex','Pclass'] #! The line in the box of the box plot is the median line of the particualr information
 
-for num in num_for_box:
-    for cat in cat_for_box:
-        plt.figure(figsize=(10,8))
-        sns.boxplot(x=df[num],y=df[cat])
-        plt.show()
+# for num in num_for_box:
+#     for cat in cat_for_box:
+#         plt.figure(figsize=(10,8))
+#         sns.boxplot(x=df[num],y=df[cat])
+#         plt.show()
+
+# * --------Grouped Statistics---------------
+# print(df[num_cols + ['Survived_Label']].head()) #! Basically all the numeical columns + Survived_Label
+print(df[num_cols + ['Survived_Label']].groupby('Survived_Label').mean().round(2)) #! Matlab ye Calculates average of each numeric column grouped by survival status
+print('-'*67)
+for cat in['Survived_Label','Sex','Pclass']:
+    print(f'Grouped statics by fare and {cat}:-')
+    print(df.groupby(cat)['Fare'].mean().round(2))
+    print('-'*67)
