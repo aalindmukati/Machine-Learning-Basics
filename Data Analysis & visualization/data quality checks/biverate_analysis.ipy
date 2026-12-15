@@ -61,7 +61,7 @@ num_pairs = [
 # * --------Num vs Cat Features---------------
 
 # plt.figure(figsize=(10,6))
-# sns.boxplot(x= df['Su rvived_Label'],y=df["Age"])
+# sns.boxplot(x= df['Survived_Label'],y=df["Age"])
 # plt.show()
 
 num_for_box= ["Age","Fare"]
@@ -84,10 +84,24 @@ cat_for_box=['Survived_Label','Sex','Pclass'] #! The line in the box of the box 
 
 # * --------Cat vs Cat features---------------
 
-print("Crosstab : Sex vs Survived")
-print(pd.crosstab(df['Sex'],df['Survived_Label']))
+# print("Crosstab : Sex vs Survived")
+# print(pd.crosstab(df['Sex'],df['Survived_Label']))
 
 
-plt.figure(figsize=(10,6))
-sns.countplot(x=df['Pclass'],hue=df['Survived_Label'],color='Navy')
+# plt.figure(figsize=(10,5))
+# sns.countplot(x=df['Pclass'],hue=df['Survived_Label'],color='Navy')
+# plt.show()
+
+
+# TODO :- Multiverate Analysis 
+#! Multivariate analysis is a statistical technique used to examine three or more variables at the same time to find patterns, relationships, and how they influence each other 
+pairplot_cols = num_cols + ['Survived_Label']
+#! dropna is a method used to remove missing values (NaN
+df_pair = df[pairplot_cols].dropna()
+
+plt.figure(figsize=(8,6))
+# sns.pairplot(df_pair,hue='Survived_Label')
+# sns.scatterplot(data=df,x='Age',y='Fare',hue='Survived_Label',style='Sex',alpha=0.7)
+sns.heatmap(df_num.corr(),annot=True,cmap="coolwarm")
+
 plt.show()
