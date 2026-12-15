@@ -75,9 +75,19 @@ cat_for_box=['Survived_Label','Sex','Pclass'] #! The line in the box of the box 
 
 # * --------Grouped Statistics---------------
 # print(df[num_cols + ['Survived_Label']].head()) #! Basically all the numeical columns + Survived_Label
-print(df[num_cols + ['Survived_Label']].groupby('Survived_Label').mean().round(2)) #! Matlab ye Calculates average of each numeric column grouped by survival status
-print('-'*67)
-for cat in['Survived_Label','Sex','Pclass']:
-    print(f'Grouped statics by fare and {cat}:-')
-    print(df.groupby(cat)['Fare'].mean().round(2))
-    print('-'*67)
+# print(df[num_cols + ['Survived_Label']].groupby('Survived_Label').mean().round(2)) #! Matlab ye Calculates average of each numeric column grouped by survival status
+# print('-'*67)
+# for cat in['Survived_Label','Sex','Pclass']:
+#     print(f'Grouped statics by fare and {cat}:-')
+#     print(df.groupby(cat)['Fare'].mean().round(2))
+#     print('-'*67)
+
+# * --------Cat vs Cat features---------------
+
+print("Crosstab : Sex vs Survived")
+print(pd.crosstab(df['Sex'],df['Survived_Label']))
+
+
+plt.figure(figsize=(10,6))
+sns.countplot(x=df['Sex'],hue=df['Survived_Label'],color='Navy')
+plt.show()
