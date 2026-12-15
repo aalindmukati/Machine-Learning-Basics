@@ -89,5 +89,5 @@ print(pd.crosstab(df['Sex'],df['Survived_Label']))
 
 
 plt.figure(figsize=(10,6))
-sns.countplot(x=df['Sex'],hue=df['Survived_Label'],color='Navy')
+sns.countplot(x=df['Pclass'],hue=df['Survived_Label'],color='Navy')
 plt.show()
