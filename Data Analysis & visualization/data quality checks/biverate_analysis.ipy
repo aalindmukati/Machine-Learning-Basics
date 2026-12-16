@@ -99,9 +99,11 @@ pairplot_cols = num_cols + ['Survived_Label']
 #! dropna is a method used to remove missing values (NaN
 df_pair = df[pairplot_cols].dropna()
 
-plt.figure(figsize=(8,6))
 # sns.pairplot(df_pair,hue='Survived_Label')
 # sns.scatterplot(data=df,x='Age',y='Fare',hue='Survived_Label',style='Sex',alpha=0.7)
-sns.heatmap(df_num.corr(),annot=True,cmap="coolwarm")
-
-plt.show()
+# sns.heatmap(df_num.corr(),annot=True,cmap="mako")
+# sns.clustermap(df_num.corr(),annot=True,cmap='magma',figsize=(5,6))
+# plt.show()
+plt.figure(figsize=(8,6))
+sns.scatterplot(x=df["Age"], y=df['Fare'],hue=df['SibSp'],palette='viridis')
+plt.show()g
