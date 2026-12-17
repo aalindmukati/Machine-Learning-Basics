@@ -15,10 +15,10 @@ num_cols = ['Age','Fare','SibSp','Parch']
 cat_cols = ['Embarked','Survived','Ticket','Pclass','Sex','Cabin']
 
 
-for col in num_cols:
-    plt.figure(figsize=(8,5))
-    sns.boxplot(x=df[col])
-    plt.show()
+# for col in num_cols:
+#     plt.figure(figsize=(8,5))
+#     sns.boxplot(x=df[col])
+    # plt.show()
 
 # * --------IQR-Method---------------
 #! iqr is outlier detect krne ki limit 
@@ -35,7 +35,17 @@ def iqr_bound(series,factor=1.5):
 for col in num_cols:
     clean_cols = df[num_cols].dropna() #! isme ham age ka numerical data lete h , remove duplicate and missing values and remove them 
     lower , upper , iqr = iqr_bound( clean_cols)
-    outlier_maks = (clean_cols < lower ) | (clean_cols > upper)
-    num_outlier = outlier_maks.sum()
+    outlier_mask = (clean_cols < lower ) | (clean_cols > upper)
+    num_outlier = outlier_mask.sum()
     total = clean_cols.shape
+
+    print(f"\nIQR method for {col}:")
+    print('--'*20)
+    print(f" Q1 - 1.5*IQR: {lower}")
+    print('--'*20)
+    print(f" Q3 + 1.5*IQR: {upper}")
+    print('--'*20)
+    print(f" IQR: {iqr}")
+    print(f" Outliers: {num_outlier} out of {total}")
+
 #! ye for function har numerical column se missing values hatakar, iqr_bound function ka use krke uske outliers count karta hai.
