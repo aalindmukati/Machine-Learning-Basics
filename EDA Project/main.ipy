@@ -1,0 +1,10 @@
+import pandas as pd
+import numpy as np
+import seaborn as sns 
+import matplotlib.pyplot as plt
+from scipy.stats import pearsonr
+
+np.random.seed(42)
+pd.set_option("display.max_columns",None)
+pd.set_option('display.float_fomat',format).round(2)
+sns.set_style('darkgrid')
