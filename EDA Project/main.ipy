@@ -10,32 +10,60 @@ pd.set_option('display.float_format', '{:.2f}'.format)
 sns.set_style('darkgrid')
 
 df = pd.read_csv('insurance.csv')
-print(f'the shape is {df.shape}')
-print('-'*57)
-print(df.head())
-print('-'*57)
+# print(f'the shape is {df.shape}')
+# print('-'*57)
+# print(df.head())
+# print('-'*57)
 
-
+#*-------------DATA_QUALITY_CHECK------------
 num_cols = ['age','bmi','children','charges']
 cat_cols = ['sex','smoker','region']
 
-print(f'num cols are {num_cols}')
-print(f'cat cols are {cat_cols}')
-print('-'*57)
+# print(f'num cols are {num_cols}')
+# print(f'cat cols are {cat_cols}')
+# print('-'*57)
 
-print(df.dtypes) #! har column ka data type
-print('-'*17)
-print(df.nunique()) #! har column m kitne n-unique values h
-print('-'*37)
-print(df.info()) #! ek generalized info deta h data set ka
+# print(df.dtypes) #! har column ka data type
+# print('-'*17)
+# print(df.nunique()) #! har column m kitne n-unique values h
+# print('-'*37)
+# print(df.info()) #! ek generalized info deta h data set ka
 
-print('\n')
-print('-'*41)
-#! gives the descriptive statistical values
-print(f'the descriptive statistical values are \n {df[num_cols].describe()}')
-print('-'*47)
+# print('\n')
+# print('-'*41)
+# #! gives the descriptive statistical values
+# print(f'the descriptive statistical values are \n {df[num_cols].describe()}')
+# print('-'*47)
 
 
-for col in df.columns:
-    print(df[col].value_counts().round(2))
-    print('-'*47)
+# for col in df.columns:
+#     print(df[col].value_counts().round(2))
+#     print('-'*47)
+
+#*-------------DUPLICATES------------
+
+duplicates_mask = df.duplicated()
+num_duplicates = duplicates_mask.sum()
+# print("The num of duplicates are",num_duplicates)
+# print('-'*67)
+# print('duplicated row \n ',df[duplicates_mask])
+# print('-'*57)
+# print(df.columns)
+# print('\n')
+
+#*-------------Data type validation------------
+expected_types = {
+    "age": "int64",
+    "sex": "object",
+    "bmi": "float64",
+    "children": "int64",
+    "smoker": "object",
+    "region": "object",
+    "charges": "float64"
+}
+
+print("Data type validation:")
+for col, expected in expected_types.items():
+    if col in df.columns:
+        actual = df[col].dtype
+        print(f"{col}: actual={actual}, expected={expected}")
