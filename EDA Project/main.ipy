@@ -67,3 +67,13 @@ for col, expected in expected_types.items():
     if col in df.columns:
         actual = df[col].dtype
         print(f"{col}: actual={actual}, expected={expected}")
+
+
+#TODO dataset ke wo saari columns ke naam dhoondh kar print karta hai jinmein har row ki value ekdum alag (unique) hoti hai.
+id_like_cols = []
+
+for col in df.columns:
+    if df[col].nunique(dropna=False) == n_rows:
+        id_like_cols.append(col)
+
+print('id like cols',id_like_cols) 
