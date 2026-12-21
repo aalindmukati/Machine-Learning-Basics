@@ -36,3 +36,6 @@ print(f'the descriptive statistical values are \n {df[num_cols].describe()}')
 print('-'*47)
 
 
+for col in df.columns:
+    print(df[col].value_counts().round(2))
+    print('-'*47)
