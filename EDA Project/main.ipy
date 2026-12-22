@@ -5,6 +5,7 @@ import matplotlib.pyplot as plt
 from scipy.stats import pearsonr
 
 np.random.seed(42)
+
 pd.set_option("display.max_columns", None)
 pd.set_option('display.float_format', '{:.2f}'.format)
 sns.set_style('darkgrid')
@@ -15,35 +16,32 @@ df = pd.read_csv('insurance.csv')
 # print(df.head())
 # print('-'*57)
 
-#*-------------DATA_QUALITY_CHECK------------
+#?-------------DATA_QUALITY_CHECK------------
 num_cols = ['age','bmi','children','charges']
 cat_cols = ['sex','smoker','region']
 
 # print(f'num cols are {num_cols}')
 # print(f'cat cols are {cat_cols}')
 # print('-'*57)
-
 # print(df.dtypes) #! har column ka data type
 # print('-'*17)
 # print(df.nunique()) #! har column m kitne n-unique values h
 # print('-'*37)
 # print(df.info()) #! ek generalized info deta h data set ka
-
 # print('\n')
 # print('-'*41)
-# #! gives the descriptive statistical values
+
+#! gives the descriptive statistical values
 # print(f'the descriptive statistical values are \n {df[num_cols].describe()}')
 # print('-'*47)
-
-
 # for col in df.columns:
 #     print(df[col].value_counts().round(2))
 #     print('-'*47)
 
-#*-------------DUPLICATES------------
-
+#?-------------DUPLICATES------------
 duplicates_mask = df.duplicated()
 num_duplicates = duplicates_mask.sum()
+
 # print("The num of duplicates are",num_duplicates)
 # print('-'*67)
 # print('duplicated row \n ',df[duplicates_mask])
@@ -51,7 +49,7 @@ num_duplicates = duplicates_mask.sum()
 # print(df.columns)
 # print('\n')
 
-#*-------------Data type validation------------
+#?-------------Data type validation------------
 expected_types = {
     "age": "int64",
     "sex": "object",
@@ -68,23 +66,17 @@ expected_types = {
 #         actual = df[col].dtype
 #         print(f"{col}: actual={actual}, expected={expected}")
 
-
 #TODO dataset ke wo saari columns ke naam dhoondh kar print karta hai jinmein har row ki value ekdum alag (unique) hoti hai.
 # id_like_cols = []
 # n_rows = len(df)
-
 # for col in df.columns:
 #     if df[col].nunique(dropna=False) == n_rows:
 #         id_like_cols.append(col)
+# print('id like cols',id_like_cols)
 
-# print('id like cols',id_like_cols) 
-
-
-#*-------------Univerate Analysis------------
-
+#?-------------Univerate Analysis------------
 # print(f'Descriptive statistics are\n{df[num_cols].describe()}')
 # print('-'*47)
-
 # print("mean :")
 # print(df[num_cols].mean())
 # print('-'*27)
@@ -97,28 +89,32 @@ expected_types = {
 
 #! the loop below performs the same thing but more cleaner and efficient
 # stats = ["mean", "median", "mode"]
-
 # for threeM in stats:
 #     print(f"{threeM} :")
 #     print(getattr(df[num_cols], threeM)())
 #     print("-" * 31)
 
-
-#*-------------Variance & Std Deviation------------ Which shows how varied our data is from the central value
+#?-------------Variance & Std Deviation------------ Which shows how varied our data is from the central value
 # print(f'Variance:-\n{df[num_cols].var()}')
 # print("-" * 31)
 # print(f'Std_Deviation:-\n{df[num_cols].std()}')
 # print("-" * 31)
 
-#*-------------Skewness & Kurtosis------------
-# print(f'Skewness:-\n{df[num_cols].skew()}')#! Skewness measures whether a data distribution leans to one side
+#?-------------Skewness & Kurtosis------------
+# print(f'Skewness:-\n{df[num_cols].skew()}') #! Skewness measures whether a data distribution leans to one side
 # print("-" * 31)
-# print(f'Kurtosis:-\n{df[num_cols].kurt()}')#!  kurtosis measures how deviated the data is from the normal data
+# print(f'Kurtosis:-\n{df[num_cols].kurt()}') #! kurtosis measures how deviated the data is from the normal data
 
-#*-------------Histograms------------
+#?-------------Histograms------------
+# for col in num_cols:
+#     plt.figure(figsize=(8,6))
+#     sns.histplot(df[col],kde=True)
+#     plt.title(f'Histogram of {col}')
+#     plt.show()
 
-for col in num_cols:
-    plt.figure(figsize=(8,6))
-    sns.histplot(df[col],kde=True)
-    plt.title(f'Histogram of {col}')
-    plt.show()
+#?-------------BoxPlot------------
+# for col in num_cols:
+#     plt.figure(figsize=(8,6))
+#     sns.boxplot(x=df[col])
+#     plt.title(f'Boxplot of {col}')
+#     plt.show()
