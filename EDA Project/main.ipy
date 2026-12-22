@@ -62,18 +62,40 @@ expected_types = {
     "charges": "float64"
 }
 
-print("Data type validation:")
-for col, expected in expected_types.items():
-    if col in df.columns:
-        actual = df[col].dtype
-        print(f"{col}: actual={actual}, expected={expected}")
+# print("Data type validation:")
+# for col, expected in expected_types.items():
+#     if col in df.columns:
+#         actual = df[col].dtype
+#         print(f"{col}: actual={actual}, expected={expected}")
 
 
 #TODO dataset ke wo saari columns ke naam dhoondh kar print karta hai jinmein har row ki value ekdum alag (unique) hoti hai.
-id_like_cols = []
+# id_like_cols = []
+# n_rows = len(df)
 
-for col in df.columns:
-    if df[col].nunique(dropna=False) == n_rows:
-        id_like_cols.append(col)
+# for col in df.columns:
+#     if df[col].nunique(dropna=False) == n_rows:
+#         id_like_cols.append(col)
 
-print('id like cols',id_like_cols) 
+# print('id like cols',id_like_cols) 
+
+
+#*-------------Univerate Analysis------------
+
+# print("mean :")
+# print(df[num_cols].mean())
+# print('-'*27)
+# print("median :")
+# print(df[num_cols].median())
+# print('-'*27)
+# print("mode :")
+# print(df[num_cols].mode())
+# print('-'*27)
+
+#! the loop below performs the same thing but more cleaner and efficient
+stats = ["mean", "median", "mode"]
+
+for threeM in stats:
+    print(f"{threeM} :")
+    print(getattr(df[num_cols], threeM)())
+    print("-" * 31)
