@@ -82,6 +82,9 @@ expected_types = {
 
 #*-------------Univerate Analysis------------
 
+# print(f'Descriptive statistics are\n{df[num_cols].describe()}')
+# print('-'*47)
+
 # print("mean :")
 # print(df[num_cols].mean())
 # print('-'*27)
@@ -93,9 +96,23 @@ expected_types = {
 # print('-'*27)
 
 #! the loop below performs the same thing but more cleaner and efficient
-stats = ["mean", "median", "mode"]
+# stats = ["mean", "median", "mode"]
 
-for threeM in stats:
-    print(f"{threeM} :")
-    print(getattr(df[num_cols], threeM)())
-    print("-" * 31)
+# for threeM in stats:
+#     print(f"{threeM} :")
+#     print(getattr(df[num_cols], threeM)())
+#     print("-" * 31)
+
+
+#*-------------Variance & Std Deviation------------ Which shows how varied our data is from the central value
+print(f'Variance:-\n{df[num_cols].var()}')
+print("-" * 31)
+print(f'Std_Deviation:-\n{df[num_cols].std()}')
+print("-" * 31)
+
+#*-------------Skewness & Kurtosis------------
+print(f'Skewness:-\n{df[num_cols].skew()}')#! Skewness measures whether a data distribution leans to one side
+print("-" * 31)
+print(f'Kurtosis:-\n{df[num_cols].kurt()}')#!  kurtosis measures how deviated the data is from the normal data
+
+#*-------------Histograms------------
