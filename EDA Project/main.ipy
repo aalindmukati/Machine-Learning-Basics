@@ -105,14 +105,20 @@ expected_types = {
 
 
 #*-------------Variance & Std Deviation------------ Which shows how varied our data is from the central value
-print(f'Variance:-\n{df[num_cols].var()}')
-print("-" * 31)
-print(f'Std_Deviation:-\n{df[num_cols].std()}')
-print("-" * 31)
+# print(f'Variance:-\n{df[num_cols].var()}')
+# print("-" * 31)
+# print(f'Std_Deviation:-\n{df[num_cols].std()}')
+# print("-" * 31)
 
 #*-------------Skewness & Kurtosis------------
-print(f'Skewness:-\n{df[num_cols].skew()}')#! Skewness measures whether a data distribution leans to one side
-print("-" * 31)
-print(f'Kurtosis:-\n{df[num_cols].kurt()}')#!  kurtosis measures how deviated the data is from the normal data
+# print(f'Skewness:-\n{df[num_cols].skew()}')#! Skewness measures whether a data distribution leans to one side
+# print("-" * 31)
+# print(f'Kurtosis:-\n{df[num_cols].kurt()}')#!  kurtosis measures how deviated the data is from the normal data
 
 #*-------------Histograms------------
+
+for col in num_cols:
+    plt.figure(figsize=(8,6))
+    sns.histplot(df[col],kde=True)
+    plt.title(f'Histogram of {col}')
+    plt.show()
