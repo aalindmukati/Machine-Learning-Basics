@@ -118,3 +118,13 @@ expected_types = {
 #     sns.boxplot(x=df[col])
 #     plt.title(f'Boxplot of {col}')
 #     plt.show()
+
+#?-------------Frequency Table------------
+
+for col in cat_cols:
+    print(f'Frequency Table for {col}')
+    print(df[col].value_counts())
+    print('- '*17)
+    print(f'Proportion for {col}')
+    print(df[col].value_counts(normalize=True))
+    print('-'*37)
