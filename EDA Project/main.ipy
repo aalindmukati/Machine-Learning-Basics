@@ -180,11 +180,26 @@ num_pairs = [
 
 #?-------------Grouped Statistics------------
 
-print(df[num_cols + ['sex']].groupby('sex').mean())
+# print(df[num_cols + ['sex']].groupby('sex').mean())
 
-#?-------------Count-plot------------
+#?-------------Different plot------------
 
-plt.figure(figsize=(10,7))
-sns.countplot(x=df['sex'],hue=df['smoker'])
-plt.title('Sex vs Smoker')
+#COUNTPLOT
+# plt.figure(figsize=(10,7))
+# sns.countplot(x=df['sex'],hue=df['smoker'])
+# plt.title('Sex vs Smoker')
+# plt.show()
+
+
+
+#PAIRPLOT
+# pairplot_cols = num_cols + ['smoker']
+# df_pair = df[pairplot_cols].dropna()
+# sns.pairplot(df_pair,hue='smoker')
+# plt.show()
+
+
+#CORRELATION HEATMAP
+plt.figure(figsize=(8,5))
+sns.heatmap(df[num_cols].corr(),annot=True) #!isme annot=True {har box m numerical value dikhata h}
 plt.show()
