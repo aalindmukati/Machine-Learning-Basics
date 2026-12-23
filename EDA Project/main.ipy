@@ -131,8 +131,28 @@ expected_types = {
 
 #?-------------CountPlot------------
 
-for col in cat_cols:
-    plt.figure(figsize=(10,5))
-    sns.countplot(x=df[col])
-    plt.title(f'Countplot of {col}',color='Navy')
-    plt.show()
+# for col in cat_cols:
+#     plt.figure(figsize=(10,5))
+#     sns.countplot(x=df[col])
+#     plt.title(f'Countplot of {col}',color='Navy')
+#     plt.show()
+
+
+#?-------------Biverate Analysis------------
+
+num_pairs = [
+    ("age", "bmi"),
+    ("age", "children"),
+    ("age", "charges"),
+    ("bmi", "charges"),
+    ("children", "charges")
+]
+
+#?-------------Scatter plot------------
+# for x,y in num_pairs:
+#     plt.figure(figsize=(10,7))
+#     sns.scatterplot(x=df[x],y=df[y],)
+#     plt.title(f'{x} vs {y}')
+#     plt.show()
+
+#?-------------Correlation Matrix------------
