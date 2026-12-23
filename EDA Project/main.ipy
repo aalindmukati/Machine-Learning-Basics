@@ -121,10 +121,18 @@ expected_types = {
 
 #?-------------Frequency Table------------
 
+# for col in cat_cols:
+#     print(f'Frequency Table for {col}')
+#     print(df[col].value_counts())
+#     print('- '*17)
+#     print(f'Proportion for {col}')
+#     print(df[col].value_counts(normalize=True))
+#     print('-'*37)
+
+#?-------------CountPlot------------
+
 for col in cat_cols:
-    print(f'Frequency Table for {col}')
-    print(df[col].value_counts())
-    print('- '*17)
-    print(f'Proportion for {col}')
-    print(df[col].value_counts(normalize=True))
-    print('-'*37)
+    plt.figure(figsize=(10,5))
+    sns.countplot(x=df[col])
+    plt.title(f'Countplot of {col}',color='Navy')
+    plt.show()
