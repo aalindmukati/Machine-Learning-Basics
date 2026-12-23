@@ -168,12 +168,16 @@ num_pairs = [
 
 #?-------------Numerical vs Categorical Features------------
 
-num_for_box = ['age','bmi','charges']
-cat_for_box = ['sex','smoker','region']
+# num_for_box = ['age','bmi','charges']
+# cat_for_box = ['sex','smoker','region']
 
-for num in num_for_box:
-    for cat in cat_for_box:
-        plt.figure(figsize=(10,7))
-        sns.boxplot(x=df[num],y=df[cat])
-        plt.title(f'{num} vs {cat}')
-        plt.show()
+# for num in num_for_box:
+#     for cat in cat_for_box:
+#         plt.figure(figsize=(10,7))
+#         sns.boxplot(x=df[num],y=df[cat])
+#         plt.title(f'{num} vs {cat}')
+#         plt.show()
+
+#?-------------Grouped Statistics------------
+
+print(df[num_cols + ['sex']].groupby('sex').mean())
