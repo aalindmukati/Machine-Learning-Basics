@@ -181,3 +181,10 @@ num_pairs = [
 #?-------------Grouped Statistics------------
 
 print(df[num_cols + ['sex']].groupby('sex').mean())
+
+#?-------------Count-plot------------
+
+plt.figure(figsize=(10,7))
+sns.countplot(x=df['sex'],hue=df['smoker'])
+plt.title('Sex vs Smoker')
+plt.show()
