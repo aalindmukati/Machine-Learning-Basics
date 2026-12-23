@@ -156,3 +156,24 @@ num_pairs = [
 #     plt.show()
 
 #?-------------Correlation Matrix------------
+# print(f'The Correlation Matrix is\n {df[num_cols].corr()}\n')
+
+#?-------------Pearson Correlation ------------
+# print("Pearson Correlaton with fare")
+# for col in num_cols:
+#     if col !='age':
+#         r,p = pearsonr(df[col],df['age'])
+#         print(f'{col} vs age : r= {r:.3f} and p= {p:.3f}')
+
+
+#?-------------Numerical vs Categorical Features------------
+
+num_for_box = ['age','bmi','charges']
+cat_for_box = ['sex','smoker','region']
+
+for num in num_for_box:
+    for cat in cat_for_box:
+        plt.figure(figsize=(10,7))
+        sns.boxplot(x=df[num],y=df[cat])
+        plt.title(f'{num} vs {cat}')
+        plt.show()
