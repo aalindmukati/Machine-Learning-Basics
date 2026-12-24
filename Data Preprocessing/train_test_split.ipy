@@ -7,5 +7,19 @@ from sklearn.model_selection import train_test_split
 pd.set_option('display.max_columns',None)
 
 df = pd.read_csv('titanic_dataset.csv')
-print('the shape of dataset is ', df.shape)
-print('\n columns in the dataset are',df.columns.to_list())
+# print('the shape of dataset is ', df.shape)
+# print('\n columns in the dataset are',df.columns.to_list())
+
+target = 'survived'
+missing_target_count = df[target].isna().sum() #! isna() checks the not a number values 
+print('Rows with missing target:- ',missing_target_count)
+
+#* Drop the rows that has missing values 
+df = df.dropna(subset=[target])
+print('-'*37)
+print(f'Shape after dropping the missing values is {df.shape}')
+
+#? Seperating Features and Target
+
+X = df.drop(columns=[target])
+Y = df[target]
