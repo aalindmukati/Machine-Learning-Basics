@@ -4,6 +4,8 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from sklearn.model_selection import train_test_split 
 
-pd.set_option('display.max_option',None)
+pd.set_option('display.max_columns',None)
 
 df = pd.read_csv('titanic_dataset.csv')
+print('the shape of dataset is ', df.shape)
+print('\n columns in the dataset are',df.columns.to_list())
