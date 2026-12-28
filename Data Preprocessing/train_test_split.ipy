@@ -23,3 +23,6 @@ print(f'Shape after dropping the missing values is {df.shape}')
 
 X = df.drop(columns=[target])
 Y = df[target]
+
+print('X = ', X.shape)
+print('Y = ', Y.shape)
