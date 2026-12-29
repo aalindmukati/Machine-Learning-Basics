@@ -12,17 +12,23 @@ df = pd.read_csv('titanic_dataset.csv')
 
 target = 'survived'
 missing_target_count = df[target].isna().sum() #! isna() checks the not a number values 
-print('Rows with missing target:- ',missing_target_count)
+# print('Rows with missing target:- ',missing_target_count)
 
 #* Drop the rows that has missing values 
 df = df.dropna(subset=[target])
-print('-'*37)
-print(f'Shape after dropping the missing values is {df.shape}')
+# print('-'*37)
+# print(f'Shape after dropping the missing values is {df.shape}')
 
 #? Seperating Features and Target
 
 X = df.drop(columns=[target])
 Y = df[target]
 
-print('X = ', X.shape)
-print('Y = ', Y.shape)
+# print('X = ', X.shape)
+# print('Y = ', Y.shape)
+# print(X[:5])
+# print(Y[:5])
+
+print(f'Target distribution on full data:(0 = not_survived , 1 = survived) \n{Y.value_counts()}')
+print('-'*37)
+print(f'Percentage Target Distribution: \n{Y.value_counts(normalize=True).round(4)*100}')
