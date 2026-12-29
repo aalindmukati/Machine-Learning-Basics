@@ -42,3 +42,10 @@ X_train, X_test,Y_train, Y_test = train_test_split(
     random_state=42, #! same function as random seed , so here 
     stratify= Y, #!even distribution of target in train and test sets
     )
+
+print(f'X Train: {X_train.shape}')
+print(f'Y Train: {X_test.shape}')
+print(f'X Train: {Y_train.shape}')
+print(f'Y Train: {Y_test.shape}')
+
+print(X_train[:5]) #! btw this prints random cause we used "random_state"
