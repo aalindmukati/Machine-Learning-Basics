@@ -29,6 +29,16 @@ Y = df[target]
 # print(X[:5])
 # print(Y[:5])
 
-print(f'Target distribution on full data:(0 = not_survived , 1 = survived) \n{Y.value_counts()}')
-print('-'*37)
-print(f'Percentage Target Distribution: \n{Y.value_counts(normalize=True).round(4)*100}')
+# print(f'Target distribution on full data:(0 = not_survived , 1 = survived) \n{Y.value_counts()}')
+# print('-'*37)
+# print(f'Percentage Target Distribution: \n{Y.value_counts(normalize=True).round(4)*100}')
+
+#? TRAIN TEST SPLIT 
+
+X_train, X_test,Y_train, Y_test = train_test_split(
+    X,
+    Y,
+    test_size=0.2, #! iska matlab 20% of data should be reserved for test data and rest for trainging 
+    random_state=42, #! same function as random seed , so here 
+    stratify= Y, #!even distribution of target in train and test sets
+    )
