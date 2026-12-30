@@ -43,9 +43,28 @@ X_train, X_test,Y_train, Y_test = train_test_split(
     stratify= Y, #!even distribution of target in train and test sets
     )
 
-print(f'X Train: {X_train.shape}')
-print(f'Y Train: {X_test.shape}')
-print(f'X Train: {Y_train.shape}')
-print(f'Y Train: {Y_test.shape}')
+# print(f'X Train: {X_train.shape}')
+# print(f'Y Train: {X_test.shape}')
+# print(f'X Train: {Y_train.shape}')
+# print(f'Y Train: {Y_test.shape}')
 
-print(X_train[:5]) #! btw this prints random cause we used "random_state"
+# print(X_train[:5]) #! btw this prints random cause we used "random_state"
+
+#? TRAINING PROCESS 
+#* X_train,Y_train -> ML model learns the pattern -> trained ML model
+#? Evaluation Process
+#* X_test > trained ML model -> y_pred (prediction from teh trained model)
+#* Compare y_pred & y_test (true labels)
+
+print('-'*37)
+print(f'Target distribution on full data:(0 = not_survived , 1 = survived) \n{Y.value_counts()}')
+print('-'*37)
+print(f'Percentage Target Distribution: \n{Y.value_counts(normalize=True).round(4)*100}')
+print('-'*37)
+print(f'Target distribution on train data:(0 = not_survived , 1 = survived) \n{Y_train.value_counts()}')
+print('-'*37)
+print(f'Percentage Target Distribution: \n{Y_train.value_counts(normalize=True).round(4)*100}')
+print('-'*37)
+print(f'Target distribution on test data:(0 = not_survived , 1 = survived) \n{Y_test.value_counts()}')
+print('-'*37)
+print(f'Percentage Target Distribution: \n{Y_test.value_counts(normalize=True).round(4)*100}')
