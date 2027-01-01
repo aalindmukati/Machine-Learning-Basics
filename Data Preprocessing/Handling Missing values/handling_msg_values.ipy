@@ -18,9 +18,18 @@ target = 'survived'
 X_train = train_df.drop(columns=[target])
 Y_train = train_df[target]
 #* for test
-X_test = train_df.drop(columns=[target])
-Y_test = train_df[target]
+X_test = test_df.drop(columns=[target])
+Y_test = test_df[target]
 
 # print(X_test.head)
 
 #? Check for Missing Values before processing 
+
+# print(f'Missing values in Train (before)\n{X_train.isna().sum()}')
+# print('-'*37)
+# print(f'Missing values in Test (before)\n{X_test.isna().sum()}')
+
+#? Percentage 
+print(f'Missing values percentage in Train (before)\n{X_train.isna().mean().round(4)*100}')
+print('-'*37)
+print(f'Missing values percentage in Test (before)\n{X_test.isna().mean().round(4)*100}')
