@@ -5,3 +5,22 @@ import seaborn as sns
 from sklearn.model_selection import train_test_split
 
 pd.set_option('display.max_columns',None)
+
+train_df = pd.read_csv('titanic_train_raw.csv')
+test_df = pd.read_csv('titanic_test_raw.csv')
+
+# print(train_df.columns.to_list())
+
+#? Seperate X and Y
+
+target = 'survived'
+#* for train
+X_train = train_df.drop(columns=[target])
+Y_train = train_df[target]
+#* for test
+X_test = train_df.drop(columns=[target])
+Y_test = train_df[target]
+
+# print(X_test.head)
+
+#? Check for Missing Values before processing 
