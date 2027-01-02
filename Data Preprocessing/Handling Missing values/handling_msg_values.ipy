@@ -30,6 +30,24 @@ Y_test = test_df[target]
 # print(f'Missing values in Test (before)\n{X_test.isna().sum()}')
 
 #? Percentage 
-print(f'Missing values percentage in Train (before)\n{X_train.isna().mean().round(4)*100}')
-print('-'*37)
-print(f'Missing values percentage in Test (before)\n{X_test.isna().mean().round(4)*100}')
+# print(f'Missing values percentage in Train (before)\n{X_train.isna().mean().round(4)*100}')
+# print('-'*37)
+# print(f'Missing values percentage in Test (before)\n{X_test.isna().mean().round(4)*100}')
+
+# dropped_demo = X_train.dropna()
+# print(f'Demonstration of what dropna does = \n {dropped_demo.shape}')
+
+#? Missing Threshold 
+
+missing_threshold = 40 
+
+missing_percent_train = X_train.isna().mean().round(4)* 100
+# print("Percentage missing in each column:")
+# print(missing_percent_train)
+
+high_missing_cols = missing_percent_train[missing_percent_train > missing_threshold].index.tolist()
+
+print(high_missing_cols)
+#* So what this gives is it identifies the dataset and then we ask it to provide us columns with more than 40% of missing values (missing_thershold number) and give index of columns
+
+X_train = X_train.drop(columns=high_missing_cols)
